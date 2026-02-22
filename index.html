@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cognitive Synthesis – Spontaneity & Rigor | Prof. Rahul M. Samant</title>
+  <meta name="description" content="A framework for harmonizing spontaneous ideation with deliberate execution. 20-slide interactive presentation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ───────────────────────────────────────────────
+       CSS CUSTOM PROPERTIES & RESET
+    ─────────────────────────────────────────────── */
+    :root {
+      --navy:   #0d1b2a;
+      --navy2:  #1b2d42;
+      --navy3:  #243b55;
+      --cream:  #f5f0e8;
+      --gold:   #c9a84c;
+      --gold2:  #e8c76b;
+      --rust:   #c0392b;
+      --teal:   #1abc9c;
+      --amber:  #f39c12;
+      --muted:  #8a9bb0;
+      --white:  #ffffff;
+      --font-head: 'Libre Baskerville', Georgia, serif;
+      --font-body: 'DM Sans', system-ui, sans-serif;
+      --font-mono: 'DM Mono', monospace;
+      --slide-pad: clamp(2rem, 5vw, 5rem);
+      --radius: 6px;
+      --trans: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { font-size: 16px; scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--navy);
+      color: var(--cream);
+      height: 100dvh;
+      overflow: hidden;
+      line-height: 1.7;
+    }
+
+    /* ───────────────────────────────────────────────
+       ACCESSIBILITY – SKIP LINK & FOCUS STYLES
+    ─────────────────────────────────────────────── */
+    .skip-link {
+      position: fixed;
+      top: -4rem;
+      left: 1rem;
+      z-index: 9999;
+      background: var(--gold);
+      color: var(--navy);
+      padding: 0.6rem 1.2rem;
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: top 0.2s;
+    }
+    .skip-link:focus { top: 1rem; }
+
+    :focus-visible {
+      outline: 3px solid var(--gold2);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    /* ───────────────────────────────────────────────
+       ACCESSIBILITY BAR (font size + contrast toggle)
+    ─────────────────────────────────────────────── */
+    #a11y-bar {
+      position: fixed;
+      top: 1rem;
+      right: 1.2rem;
+      z-index: 500;
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .a11y-btn {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: var(--cream);
+      padding: 0.35rem 0.8rem;
+      border-radius: 50px;
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 500;
+      transition: background var(--trans);
+      white-space: nowrap;
+    }
+    .a11y-btn:hover, .a11y-btn:focus-visible {
+      background: rgba(201,168,76,0.25);
+      border-color: var(--gold);
+    }
+
+    /* ───────────────────────────────────────────────
+       HIGH CONTRAST MODE
+    ─────────────────────────────────────────────── */
+    body.hi-contrast {
+      --navy:  #000000;
+      --navy2: #111111;
+      --navy3: #1a1a1a;
+      --cream: #ffffff;
+      --gold:  #ffdd00;
+      --gold2: #ffee55;
+      --muted: #cccccc;
+    }
+    body.hi-contrast .slide-card {
+      border: 2px solid var(--gold);
+    }
+
+    /* ───────────────────────────────────────────────
+       FONT SIZE SCALING
+    ─────────────────────────────────────────────── */
+    body.font-lg  { font-size: 19px; }
+    body.font-xl  { font-size: 22px; }
+
+    /* ───────────────────────────────────────────────
+       PROGRESS BAR
+    ─────────────────────────────────────────────── */
+    #progress-bar {
+      position: fixed;
+      top: 0; left: 0;
+      width: 0%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold2));
+      z-index: 400;
+      transition: width 0.4s ease;
+    }
+
+    /* ───────────────────────────────────────────────
+       SLIDE COUNTER
+    ─────────────────────────────────────────────── */
+    #slide-counter {
+      position: fixed;
+      bottom: 1.2rem;
+      right: 1.5rem;
+      z-index: 400;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+      letter-spacing: 1px;
+      background: rgba(13,27,42,0.8);
+      padding: 0.3rem 0.7rem;
+      border-radius: 50px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    /* ───────────────────────────────────────────────
+       DOT NAVIGATION
+    ─────────────────────────────────────────────── */
+    #dot-nav {
+      position: fixed;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      z-index: 400;
+      list-style: none;
+    }
+    #dot-nav li button {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255,255,255,0.22);
+      cursor: pointer;
+      transition: all 0.3s;
+      padding: 0;
+      display: block;
+    }
+    #dot-nav li button.active,
+    #dot-nav li button:hover {
+      background: var(--gold);
+      transform: scale(1.5);
+    }
+    #dot-nav li button:focus-visible {
+      outline: 2px solid var(--gold2);
+      outline-offset: 3px;
+    }
+
+    /* ───────────────────────────────────────────────
+       SLIDE CONTAINER & INDIVIDUAL SLIDES
+    ─────────────────────────────────────────────── */
+    #slides-wrapper {
+      height: 100dvh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .slide {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: var(--slide-pad);
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      pointer-events: none;
+    }
+    .slide.active {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: all;
+    }
+    .slide.exit-up {
+      opacity: 0;
+      transform: translateY(-40px);
+    }
+
+    .slide-card {
+      max-width: 980px;
+      width: 100%;
+      background: var(--navy2);
+      border-radius: 12px;
+      padding: clamp(2rem, 4vw, 4rem);
+      border: 1px solid rgba(201,168,76,0.2);
+      box-shadow: 0 24px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.04);
+      position: relative;
+      overflow: hidden;
+    }
+    .slide-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+
+    /* ───────────────────────────────────────────────
+       TITLE SLIDE (SLIDE 1)
+    ─────────────────────────────────────────────── */
+    .slide-hero {
+      background: none;
+      border: none;
+      box-shadow: none;
+      text-align: center;
+      max-width: 800px;
+    }
+    .slide-hero::before { display: none; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+    .hero-title {
+      font-family: var(--font-head);
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      line-height: 1.1;
+      color: var(--cream);
+      margin-bottom: 1rem;
+    }
+    .hero-title span { color: var(--gold); font-style: italic; }
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      color: var(--muted);
+      font-weight: 300;
+      max-width: 520px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.6;
+    }
+    .hero-byline {
+      font-size: 0.85rem;
+      color: var(--muted);
+      letter-spacing: 1px;
+    }
+    .hero-byline strong { color: var(--gold); font-weight: 500; }
+    .scroll-hint {
+      margin-top: 3rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      letter-spacing: 2px;
+      animation: bounce 1.6s ease-in-out infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(6px); }
+    }
+
+    /* ───────────────────────────────────────────────
+       TYPOGRAPHY IN CARDS
+    ─────────────────────────────────────────────── */
+    .slide-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+    .slide-title {
+      font-family: var(--font-head);
+      font-size: clamp(1.5rem, 3.5vw, 2.4rem);
+      line-height: 1.2;
+      color: var(--cream);
+      margin-bottom: 1.2rem;
+    }
+    .slide-body {
+      font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+      color: #b0bfce;
+      line-height: 1.75;
+      margin-bottom: 1.2rem;
+    }
+
+    /* ───────────────────────────────────────────────
+       LISTS
+    ─────────────────────────────────────────────── */
+    .point-list {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-top: 0.5rem;
+    }
+    .point-list li {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      font-size: clamp(0.9rem, 1.8vw, 1.05rem);
+      color: #b0bfce;
+    }
+    .point-list li .icon {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(201,168,76,0.12);
+      border: 1px solid rgba(201,168,76,0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      margin-top: 2px;
+    }
+    .point-list li strong {
+      color: var(--cream);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* ───────────────────────────────────────────────
+       QUOTE BLOCK
+    ─────────────────────────────────────────────── */
+    .quote-block {
+      border-left: 3px solid var(--gold);
+      padding: 1rem 1.5rem;
+      margin: 1.5rem 0;
+      background: rgba(201,168,76,0.06);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      font-family: var(--font-head);
+      font-style: italic;
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      color: var(--cream);
+      line-height: 1.6;
+    }
+    .quote-block cite {
+      display: block;
+      margin-top: 0.6rem;
+      font-style: normal;
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+    }
+
+    /* ───────────────────────────────────────────────
+       TWO-COLUMN GRID
+    ─────────────────────────────────────────────── */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 1.2rem;
+    }
+    @media (max-width: 640px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+    .col-card {
+      background: var(--navy3);
+      border-radius: var(--radius);
+      padding: 1.2rem 1.4rem;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .col-card h3 {
+      font-family: var(--font-head);
+      font-size: 1rem;
+      color: var(--cream);
+      margin-bottom: 0.6rem;
+      font-weight: 700;
+    }
+    .col-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin: 0;
+    }
+    .col-card.positive h3 { color: var(--teal); }
+    .col-card.negative h3 { color: #e74c3c; }
+    .col-card.neutral  h3 { color: var(--gold); }
+
+    /* ───────────────────────────────────────────────
+       CASE STUDY BADGE
+    ─────────────────────────────────────────────── */
+    .case-badge {
+      display: inline-block;
+      background: rgba(201,168,76,0.12);
+      border: 1px solid rgba(201,168,76,0.4);
+      color: var(--gold);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 0.25rem 0.75rem;
+      border-radius: 50px;
+      margin-bottom: 1rem;
+    }
+
+    /* ───────────────────────────────────────────────
+       NUMBERED STEPS
+    ─────────────────────────────────────────────── */
+    .steps-list {
+      list-style: none;
+      padding: 0;
+      counter-reset: steps;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      margin-top: 0.8rem;
+    }
+    .steps-list li {
+      counter-increment: steps;
+      display: flex;
+      gap: 1.2rem;
+      align-items: flex-start;
+    }
+    .steps-list li::before {
+      content: counter(steps, decimal-leading-zero);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--gold);
+      background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 4px;
+      padding: 0.3rem 0.5rem;
+      flex-shrink: 0;
+      margin-top: 3px;
+      min-width: 38px;
+      text-align: center;
+    }
+    .steps-list li p {
+      margin: 0;
+      font-size: clamp(0.88rem, 1.7vw, 1rem);
+      color: #b0bfce;
+      line-height: 1.6;
+    }
+    .steps-list li strong { color: var(--cream); }
+
+    /* ───────────────────────────────────────────────
+       INTERACTIVE RUBRIC TABLE
+    ─────────────────────────────────────────────── */
+    .rubric-wrap {
+      overflow-x: auto;
+      margin-top: 1rem;
+      border-radius: var(--radius);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: clamp(0.78rem, 1.5vw, 0.9rem);
+    }
+    thead th {
+      background: rgba(201,168,76,0.12);
+      color: var(--gold);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 0.8rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid rgba(201,168,76,0.25);
+    }
+    tbody td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      color: #b0bfce;
+      vertical-align: middle;
+    }
+    tbody tr:hover td { background: rgba(255,255,255,0.02); }
+    tbody td strong { color: var(--cream); display: block; margin-bottom: 2px; }
+    td.risk   { color: #e74c3c; font-size: 0.82rem; }
+    td.safe   { color: var(--teal); font-size: 0.82rem; }
+
+    select.rubric-score {
+      background: var(--navy3);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--cream);
+      padding: 0.4rem 0.6rem;
+      border-radius: 4px;
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      cursor: pointer;
+      width: 100%;
+    }
+    select.rubric-score:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .eval-bar {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 1.2rem;
+      flex-wrap: wrap;
+    }
+    .btn-calc {
+      background: var(--gold);
+      color: var(--navy);
+      border: none;
+      padding: 0.75rem 1.8rem;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 700;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: background var(--trans), transform 0.15s;
+      letter-spacing: 0.3px;
+    }
+    .btn-calc:hover { background: var(--gold2); }
+    .btn-calc:active { transform: scale(0.97); }
+
+    #result-display {
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 0.6rem 1.2rem;
+      border-radius: var(--radius);
+      flex: 1;
+      text-align: center;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: var(--muted);
+      transition: all 0.3s;
+      min-width: 180px;
+    }
+
+    /* ───────────────────────────────────────────────
+       SPECTRUM / COMPARISON BARS
+    ─────────────────────────────────────────────── */
+    .spectrum {
+      margin: 1.2rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+    .spectrum-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .spectrum-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .spectrum-bar-bg {
+      height: 8px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 50px;
+      overflow: hidden;
+    }
+    .spectrum-bar-fill {
+      height: 100%;
+      border-radius: 50px;
+      background: linear-gradient(90deg, var(--gold), var(--teal));
+      animation: fillBar 1.2s ease forwards;
+      transform-origin: left;
+    }
+    @keyframes fillBar {
+      from { transform: scaleX(0); }
+      to   { transform: scaleX(1); }
+    }
+
+    /* ───────────────────────────────────────────────
+       FLOW DIAGRAM
+    ─────────────────────────────────────────────── */
+    .flow-diagram {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      margin-top: 1.2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .flow-node {
+      background: var(--navy3);
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: var(--radius);
+      padding: 0.8rem 1.2rem;
+      text-align: center;
+      flex: 1;
+      min-width: 100px;
+    }
+    .flow-node .fn-icon { font-size: 1.3rem; display: block; margin-bottom: 0.25rem; }
+    .flow-node .fn-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--cream);
+      letter-spacing: 0.3px;
+    }
+    .flow-node .fn-sub {
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .flow-arrow {
+      color: var(--gold);
+      font-size: 1.2rem;
+      padding: 0 0.3rem;
+      flex-shrink: 0;
+    }
+
+    /* ───────────────────────────────────────────────
+       BIAS GRID
+    ─────────────────────────────────────────────── */
+    .bias-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 0.7rem;
+      margin-top: 1rem;
+    }
+    .bias-chip {
+      background: var(--navy3);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: var(--radius);
+      padding: 0.75rem 1rem;
+    }
+    .bias-chip h4 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 0.3rem;
+    }
+    .bias-chip p {
+      font-size: 0.77rem;
+      color: var(--muted);
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    /* ───────────────────────────────────────────────
+       GLOBAL FOOTER
+    ─────────────────────────────────────────────── */
+    #global-footer {
+      position: fixed;
+      bottom: 1.2rem;
+      left: 1.5rem;
+      font-size: 0.72rem;
+      color: rgba(138,155,176,0.55);
+      font-family: var(--font-mono);
+      z-index: 300;
+      pointer-events: none;
+    }
+
+    /* ───────────────────────────────────────────────
+       NAV ARROWS
+    ─────────────────────────────────────────────── */
+    .nav-arrow {
+      position: fixed;
+      bottom: 2.5rem;
+      z-index: 400;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--cream);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: background var(--trans);
+    }
+    .nav-arrow:hover { background: rgba(201,168,76,0.2); border-color: var(--gold); }
+    #btn-prev { left: 50%; transform: translateX(calc(-50% - 32px)); }
+    #btn-next { left: 50%; transform: translateX(calc(-50% + 32px)); }
+    .nav-arrow:disabled { opacity: 0.25; cursor: not-allowed; }
+
+    /* ───────────────────────────────────────────────
+       SMALL DETAILS
+    ─────────────────────────────────────────────── */
+    .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-family: var(--font-mono);
+      background: rgba(26,188,156,0.12);
+      color: var(--teal);
+      border: 1px solid rgba(26,188,156,0.3);
+      padding: 0.2rem 0.65rem;
+      border-radius: 50px;
+      margin: 0.15rem;
+    }
+    .tag.amber {
+      background: rgba(243,156,18,0.12);
+      color: var(--amber);
+      border-color: rgba(243,156,18,0.3);
+    }
+    .tag.red {
+      background: rgba(192,57,43,0.12);
+      color: #e74c3c;
+      border-color: rgba(192,57,43,0.3);
+    }
+
+    hr.divider {
+      border: none;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      margin: 1.2rem 0;
+    }
+  </style>
+</head>
+<body>
+
+<!-- SKIP LINK -->
+<a href="#slide-main" class="skip-link">Skip to content</a>
+
+<!-- PROGRESS BAR -->
+<div id="progress-bar" role="progressbar" aria-valuemin="1" aria-valuemax="20" aria-valuenow="1" aria-label="Presentation progress"></div>
+
+<!-- ACCESSIBILITY CONTROLS -->
+<div id="a11y-bar" role="toolbar" aria-label="Accessibility controls">
+  <button class="a11y-btn" onclick="setFont('normal')" aria-label="Default font size">A</button>
+  <button class="a11y-btn" onclick="setFont('lg')" aria-label="Large font size">A+</button>
+  <button class="a11y-btn" onclick="setFont('xl')" aria-label="Extra large font size">A++</button>
+  <button class="a11y-btn" onclick="toggleContrast()" aria-label="Toggle high contrast mode" id="contrast-btn">⬤ Contrast</button>
+</div>
+
+<!-- SLIDE COUNTER -->
+<div id="slide-counter" aria-live="polite" aria-atomic="true">01 / 20</div>
+
+<!-- DOT NAVIGATION -->
+<nav id="dot-nav" aria-label="Slide navigation">
+  <!-- generated by JS -->
+</nav>
+
+<!-- PREV / NEXT ARROWS -->
+<button class="nav-arrow" id="btn-prev" onclick="changeSlide(-1)" aria-label="Previous slide" disabled>&#8592;</button>
+<button class="nav-arrow" id="btn-next" onclick="changeSlide(1)"  aria-label="Next slide">&#8594;</button>
+
+<!-- GLOBAL FOOTER -->
+<div id="global-footer">Prof. Rahul M. Samant · HOD-IT, NBNSTIC</div>
+
+<!-- ══════════════════════════════════════════════════
+     SLIDES
+══════════════════════════════════════════════════ -->
+<main id="slide-main">
+<div id="slides-wrapper">
+
+  <!-- ── SLIDE 01: TITLE ──────────────────────────── -->
+  <section class="slide active" id="slide-1" aria-label="Slide 1: Title">
+    <div class="slide-card slide-hero">
+      <p class="eyebrow">Cognitive Sciences · Decision Architecture</p>
+      <h1 class="hero-title">Cognitive <span>Synthesis</span></h1>
+      <p class="hero-sub">Harmonizing Spontaneous Ideation with Deliberate Execution — a framework for high-performance creative decision-making.</p>
+      <p class="hero-byline"><strong>Prof. Rahul M. Samant</strong> &nbsp;|&nbsp; HOD-IT, NBNSTIC</p>
+      <p class="scroll-hint">↓ Navigate with arrow keys or buttons below</p>
+    </div>
+  </section>
+
+  <!-- ── SLIDE 02: WHY THIS MATTERS ──────────────── -->
+  <section class="slide" id="slide-2" aria-label="Slide 2: Why This Matters">
+    <div class="slide-card">
+      <span class="slide-label">Context</span>
+      <h2 class="slide-title">Why Deliberation Matters More Than Ever</h2>
+      <p class="slide-body">In high-velocity environments — from software sprints to surgical suites — professionals face a paradox: speed is rewarded, yet impulsive decisions carry catastrophic costs. Cognitive Synthesis is the bridge.</p>
+      <div class="two-col">
+        <div class="col-card negative">
+          <h3>The Cost of Pure Impulse</h3>
+          <p>40% of organizational change efforts fail within the first year due to under-deliberated execution plans. (McKinsey, 2023)</p>
+        </div>
+        <div class="col-card positive">
+          <h3>The Gain of Structured Thinking</h3>
+          <p>Teams using structured decision frameworks are 2.5× more likely to achieve project targets on time and budget.</p>
+        </div>
+      </div>
+      <div class="quote-block">
+        "Speed of thought without quality of thought is just expensive noise."
+        <cite>— Attributed to Peter Drucker, management theory literature</cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SLIDE 03: DUAL PROCESS THEORY ───────────── -->
+  <section class="slide" id="slide-3" aria-label="Slide 3: Dual Process Theory">
+    <div class="slide-card">
+      <span class="slide-label">Cognitive Foundation</span>
+      <h2 class="slide-title">Kahneman's Dual Process Theory</h2>
+      <p class="slide-body">Daniel Kahneman's landmark research distinguishes two modes of thinking, each with distinct strengths and failure modes in professional contexts.</p>
+      <div class="two-col">
+        <div class="col-card neutral">
+          <h3>⚡ System 1 — Intuitive</h3>
+          <p>Fast, automatic, heuristic-driven. Operates below conscious awareness. Excellent for pattern recognition in familiar domains.</p>
+          <p style="margin-top:0.5rem;"><span class="tag amber">Fast</span> <span class="tag amber">Associative</span> <span class="tag amber">Effortless</span></p>
+        </div>
+        <div class="col-card neutral">
+          <h3>🔬 System 2 — Analytical</h3>
+          <p>Slow, effortful, logic-based. Engages for novel or complex problems. Prone to fatigue but capable of deep evaluation.</p>
+          <p style="margin-top:0.5rem;"><span class="tag">Deliberate</span> <span class="tag">Logical</span> <span class="tag">Resource-costly</span></p>
+        </div>
+      </div>
+      <p class="slide-body" style="margin-top:1rem;">Neither system is superior in isolation. <strong style="color:var(--cream)">Mastery lies in knowing when to engage which mode.</strong></p>
+    </div>
+  </section>
+
+  <!-- ── SLIDE 04: THE SPARK (SYSTEM 1 MERIT) ────── -->
+  <section class="slide" id="slide-4" aria-label="Slide 4: The Merit of System 1">
+    <div class="slide-card">
+      <span class="slide-label">System 1 · Intuitive Thinking</span>
+      <h2 class="slide-title">The Merit of the Spontaneous Spark</h2>
+      <p class="slide-body">Rapid, heuristic-driven ideation is not an error — it is a feature of high-level creative cognition.</p>
+      <ul class="point-list" role="list">
+        <li>
+          <span class="icon" aria-hidden="true">🔓</span>
+          <div><strong>Unconstrained Topology</strong> Immediate responses bypass analytical filters, enabling novel, non-linear connections that structured thinking often suppresses.</div>
+        </li>
+        <li>
+          <span class="icon" aria-hidden="true">🔥</span>
+          <div><strong>Intrinsic Motivation</strong> The joy of discovery fuels continuous engagement. Judgment-free ideation sustains momentum and enthusiasm.</div>
+        </li>
+        <li>
+          <span class="icon" aria-hidden="true">🌱</span>
+          <div><strong>The Genesis State</strong> Without an initial impulse spark, there is no raw material for deliberation. Spontaneity is the seed; deliberation is the greenhouse.</div>
+        </li>
+        <li>
+          <span class="icon" aria-hidden="true">🧩</span>
+          <div><strong>Expert Intuition</strong> In mastered domains, System 1 encodes decades of pattern-learning. A chess grandmaster's first instinct is often optimal.</div>
+        </li>
+      </ul>
+      <div class="quote-block">
+        "The goal is not to extinguish the fire of spontaneity, but to build a forge around it."
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SLIDE 05: PERILS OF CONVERGENCE ──────────── -->
+  <section class="slide" id="slide-5" aria-label="Slide 5: Perils of Immediate Convergence">
+    <div class="slide-card">
+      <span class="slide-label">Risk Analysis · System 1 Failure Modes</span>
+      <h2 class="slide-title">The Perils of Immediate Convergence</h2>
+      <p class="slide-body">While ideation benefits from speed, immediate execution suffers from predictable cognitive blind spots.</p>
+      <ul class="point-list" role="list">
+        <li>
+          <span class="icon" aria-hidden="true">🔍</span>
+          <div><strong>Confirmation Bias</strong> Rapid decisions selectively seek validating data while filtering out contradicting evidence and structural flaws.</div>
+        </li>
+        <li>
+          <span class="icon" aria-hidden="true">⛰</span>
+          <div><strong>Local Maxima Trap</strong> Settling for the first viable solution forecloses discovery of the global optimum — good enough becomes the enemy of optimal.</div>
+        </li>
+        <li>
+          <span class="icon" aria-hidden="true">💸</span>
+          <div><strong>Resource Attrition</strong> Executing unvetted ideas causes failures at the costly deployment phase, not the cheap design phase.</div>
+        </li>
+        <li>
+          <span class="icon" aria-hidden="true">⚓</span>
+          <div><strong>Anchoring Effect</strong> The first idea encountered disproportionately anchors all subsequent evaluation, even when irrelevant.</div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ── SLIDE 06: COGNITIVE BIASES CATALOG ───────── -->
+  <section class="slide" id="slide-6" aria-label="Slide 6: Cognitive Bias Catalog">
+    <div class="slide-card">
+      <span class="slide-label">Bias Library · Know Your Adversaries</span>
+      <h2 class="slide-title">Cognitive Biases That Corrupt Decisions</h2>
+      <p class="slide-body">Awareness of specific biases is the first line of deliberate defense. Each distorts the evaluation of ideas in professional settings.</p>
+      <div class="bias-grid" role="list">
+        <div class="bias-chip" role="listitem"><h4>Sunk Cost Fallacy</h4><p>Continuing a failing idea because of prior investment, not future value.</p></div>
+        <div class="bias-chip" role="listitem"><h4>Dunning-Kruger</h4><p>Overconfidence in domains of low competence; underestimating complexity.</p></div>
+        <div class="bias-chip" role="listitem"><h4>Availability Heuristic</h4><p>Overweighting recent or memorable examples when assessing probability.</p></div>
+        <div class="bias-chip" role="listitem"><h4>Planning Fallacy</h4><p>Systematically underestimating time, costs, and risks of future actions.</p></div>
+        <div class="bias-chip" role="listitem"><h4>Groupthink</h4><p>Suppressing dissenting views to preserve group harmony, reducing solution quality.</p></div>
+        <div class="bias-chip" role="listitem"><h4>Framing Effect</h4><p>Decisions shift based on presentation format, not underlying logic or data.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SLIDE 07: INJECTING DELIBERANCE ──────────── -->
+  <section class="slide" id="slide-7" aria-label="Slide 7: Injecting Deliberance">
+    <div class="slide-card">
+      <span class="slide-label">System 2 · Activation Techniques</span>
+      <h2 class="slide-title">Injecting "Due Deliberance"</h2>
+      <p class="slide-body">Deliberation is not a constraint on freedom — it is an architectural review of the creative output. Shifting to System 2 applies rigor to the raw idea.</p>
+      <ul class="point-list" role="list">
+        <li>
+          <span class="icon" aria-hidden="true">⏱</span>
+          <div><strong>The Incubation Buffer</strong> Enforcing a mandatory time-delay between ideation and execution interrupts emotional attachment to the initial idea.</div>
+        </li>
+        <li>
+          <span class="icon" aria-hidden="true">🔨</span>
+          <div><strong>Stress-Testing</strong> Subjecting the idea to hypothetical failure modes: "What would need to be true for this to fail catastrophically?"</div>
+        </li>
+        <li>
+          <span class="icon" aria-hidden="true">🧪</span>
+          <div><strong>Variable Isolation</strong> Identifying which elements of the spontaneous idea are core to its brilliance, and which are structural liabilities.</div>
+        </li>
+        <li>
+          <span class="icon" aria-hidden="true">👁</span>
+          <div><strong>Red Team Review</strong> Designating a role whose explicit job is to find fatal flaws — before the execution phase begins.</div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ── SLIDE 08: OODA LOOP ───────────────────────── -->
+  <section class="slide" id="slide-8" aria-label="Slide 8: The OODA Loop">
+    <div class="slide-card">
+      <span class="slide-label">Decision Framework · Military & Business Strategy</span>
+      <h2 class="slide-title">The OODA Loop as a Deliberation Engine</h2>
+      <p class="slide-body">Developed by Col. John Boyd for aerial combat, the OODA loop is now widely applied in business and crisis management to structure rapid yet rigorous decision-making.</p>
+      <div class="flow-diagram" role="img" aria-label="OODA loop: Observe, Orient, Decide, Act">
+        <div class="flow-node"><span class="fn-icon">👁</span><div class="fn-label">Observe</div><div class="fn-sub">Gather raw data from environment</div></div>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <div class="flow-node"><span class="fn-icon">🧭</span><div class="fn-label">Orient</div><div class="fn-sub">Filter through mental models & biases</div></div>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <div class="flow-node"><span class="fn-icon">⚖️</span><div class="fn-label">Decide</div><div class="fn-sub">Select course of action deliberately</div></div>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <div class="flow-node"><span class="fn-icon">🚀</span><div class="fn-label">Act</div><div class="fn-sub">Execute with committed clarity</div></div>
+      </div>
+      <p class="slide-body" style="margin-top:1.2rem;">The <strong style="color:var(--cream)">Orient</strong> phase is where deliberation lives — it is the cognitive bridge between raw perception and informed action.</p>
+    </div>
+  </section>
+
+  <!-- ── SLIDE 09: CASE STUDY – APOLLO 13 ─────────── -->
+  <section class="slide" id="slide-9" aria-label="Slide 9: Case Study Apollo 13">
+    <div class="slide-card">
+      <span class="case-badge">Case Study · Crisis Decision-Making</span>
+      <h2 class="slide-title">Apollo 13: Deliberation Under Extreme Pressure</h2>
+      <p class="slide-body">In April 1970, an oxygen tank explosion crippled the Apollo 13 spacecraft. NASA's Mission Control had 87 hours to return three astronauts safely using available resources — a masterclass in constrained deliberation.</p>
+      <div class="two-col">
+        <div class="col-card">
+          <h3 style="color:var(--amber)">Spontaneous Phase</h3>
+          <p>Engineers free-associated solutions using only materials available on the spacecraft — tape, cardboard, plastic bags. No idea was dismissed in the brainstorm phase.</p>
+        </div>
+        <div class="col-card">
+          <h3 style="color:var(--teal)">Deliberate Phase</h3>
+          <p>Each proposed solution was stress-tested against oxygen, power, and CO₂ scrubbing constraints before transmission to the crew. Zero margin for error.</p>
+        </div>
+      </div>
+      <div class="quote-block" style="margin-top:1rem;">
+        "Failure is not an option." — Gene Kranz, Flight Director
+        <cite>This phrase encapsulates deliberate execution: outcomes are pre-committed through rigorous prior review.</cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SLIDE 10: CASE STUDY – AGILE ─────────────── -->
+  <section class="slide" id="slide-10" aria-label="Slide 10: Case Study Agile Development">
+    <div class="slide-card">
+      <span class="case-badge">Case Study · Software Engineering</span>
+      <h2 class="slide-title">Agile Sprints: Institutionalized Synthesis</h2>
+      <p class="slide-body">The Agile methodology is, at its core, a formal system for cycling between spontaneous ideation and deliberate review — embedded directly into the development lifecycle.</p>
+      <ul class="point-list" role="list">
+        <li>
+          <span class="icon" aria-hidden="true">💡</span>
+          <div><strong>Backlog Grooming</strong> Ideas are captured freely (spontaneous) in the product backlog — no idea is immediately rejected during discovery.</div>
+        </li>
+        <li>
+          <span class="icon" aria-hidden="true">📋</span>
+          <div><strong>Sprint Planning</strong> Deliberate scoring (story points, RICE framework) filters backlog items against velocity and business impact before any code is written.</div>
+        </li>
+        <li>
+          <span class="icon" aria-hidden="true">🔁</span>
+          <div><strong>Retrospective Loop</strong> Every sprint ends with structured self-critique — a built-in deliberation ritual that continuously improves the ideation quality itself.</div>
+        </li>
+        <li>
+          <span class="icon" aria-hidden="true">📊</span>
+          <div><strong>Result</strong> Organizations using Agile report 28% higher project success rates (PMI Pulse of Profession, 2022) vs. waterfall approaches.</div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ── SLIDE 11: CASE STUDY – MEDICAL DIAGNOSIS ──── -->
+  <section class="slide" id="slide-11" aria-label="Slide 11: Case Study Medical Diagnosis">
+    <div class="slide-card">
+      <span class="case-badge">Case Study · Healthcare</span>
+      <h2 class="slide-title">Medical Diagnosis: When Intuition Fails & When It Saves</h2>
+      <p class="slide-body">Emergency medicine presents the highest-stakes environment for System 1 vs. System 2 tension. The consequences of under- or over-deliberating are measured in lives.</p>
+      <div class="two-col">
+        <div class="col-card negative">
+          <h3>System 1 Failure</h3>
+          <p>Premature closure — accepting the first plausible diagnosis and stopping further investigation — accounts for ~74% of diagnostic errors in emergency settings. (Graber, 2005)</p>
+        </div>
+        <div class="col-card positive">
+          <h3>System 1 Triumph</h3>
+          <p>Experienced ER physicians use pattern recognition to triage life-threatening arrhythmias from an ECG in under 3 seconds — faster than algorithmic tools in time-critical moments.</p>
+        </div>
+      </div>
+      <hr class="divider" />
+      <p class="slide-body"><strong style="color:var(--cream)">The clinical lesson:</strong> Use System 1 for speed and pattern recognition, then deliberately invoke System 2 checklists (e.g., differential diagnosis protocols) before committing to treatment.</p>
+    </div>
+  </section>
+
+  <!-- ── SLIDE 12: CASE STUDY – LEGAL DELIBERATION ── -->
+  <section class="slide" id="slide-12" aria-label="Slide 12: Case Study Legal Deliberation">
+    <div class="slide-card">
+      <span class="case-badge">Case Study · Legal & Judicial Systems</span>
+      <h2 class="slide-title">Legal Deliberation: Architecture of Structured Judgment</h2>
+      <p class="slide-body">Courtroom jurisprudence is perhaps the most formalized human system for counteracting impulse with deliberation — entire procedural frameworks exist to neutralize cognitive bias.</p>
+      <ul class="point-list" role="list">
+        <li>
+          <span class="icon" aria-hidden="true">⚖️</span>
+          <div><strong>Rules of Evidence</strong> Restrict emotionally compelling but logically irrelevant information — a direct countermeasure to availability and affect heuristics.</div>
+        </li>
+        <li>
+          <span class="icon" aria-hidden="true">🧑‍⚖️</span>
+          <div><strong>Jury Deliberation</strong> Requires unanimous consensus through structured group discussion — institutionalizes the incubation buffer against snap verdicts.</div>
+        </li>
+        <li>
+          <span class="icon" aria-hidden="true">📜</span>
+          <div><strong>Burden of Proof</strong> "Beyond reasonable doubt" is a formal threshold that quantifies the deliberation standard required before an adverse action is taken.</div>
+        </li>
+        <li>
+          <span class="icon" aria-hidden="true">🔄</span>
+          <div><strong>Appeals Process</strong> Provides a systematic mechanism for re-examining decisions when new deliberation reveals overlooked evidence or flawed reasoning.</div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ── SLIDE 13: DESIGN THINKING ──────────────────── -->
+  <section class="slide" id="slide-13" aria-label="Slide 13: Design Thinking">
+    <div class="slide-card">
+      <span class="slide-label">Applied Framework · Innovation</span>
+      <h2 class="slide-title">Design Thinking as a Deliberation Protocol</h2>
+      <p class="slide-body">Stanford's d.school Design Thinking model is a five-phase framework that explicitly cycles between expansive spontaneity and convergent deliberation.</p>
+      <div class="flow-diagram" role="img" aria-label="Design thinking phases: Empathize, Define, Ideate, Prototype, Test">
+        <div class="flow-node"><span class="fn-icon">❤️</span><div class="fn-label">Empathize</div><div class="fn-sub">Observe without judgment</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node"><span class="fn-icon">🎯</span><div class="fn-label">Define</div><div class="fn-sub">Frame the core problem</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node"><span class="fn-icon">💡</span><div class="fn-label">Ideate</div><div class="fn-sub">Spontaneous volume</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node"><span class="fn-icon">🛠</span><div class="fn-label">Prototype</div><div class="fn-sub">Deliberate selection</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node"><span class="fn-icon">🔬</span><div class="fn-label">Test</div><div class="fn-sub">Evidence-based revision</div></div>
+      </div>
+      <p class="slide-body" style="margin-top:1.2rem;">The <strong style="color:var(--cream)">Ideate → Prototype</strong> boundary is the precise moment where Cognitive Synthesis activates — choosing which spontaneous ideas merit deliberate resource investment.</p>
+    </div>
+  </section>
+
+  <!-- ── SLIDE 14: TEAM DYNAMICS ───────────────────── -->
+  <section class="slide" id="slide-14" aria-label="Slide 14: Team Dynamics">
+    <div class="slide-card">
+      <span class="slide-label">Organizational Behavior · Collective Intelligence</span>
+      <h2 class="slide-title">Team Deliberation: From Groupthink to Collective Wisdom</h2>
+      <p class="slide-body">Individual deliberation frameworks must be adapted for teams, where social dynamics can amplify bias or, when managed well, produce superior decisions.</p>
+      <div class="two-col">
+        <div class="col-card negative">
+          <h3>Groupthink Traps</h3>
+          <p>Conformity pressure, authority deference, illusion of unanimity. The stronger the team cohesion, the higher the groupthink risk — a counterintuitive finding.</p>
+        </div>
+        <div class="col-card positive">
+          <h3>Deliberative Structures</h3>
+          <p>Nominal Group Technique, Delphi Method, Designated Devil's Advocate, Pre-mortem Analysis. Each injects structured dissent to counteract social bias.</p>
+        </div>
+      </div>
+      <ul class="point-list" role="list" style="margin-top:1rem;">
+        <li>
+          <span class="icon" aria-hidden="true">🗳</span>
+          <div><strong>Pre-mortem Analysis</strong> Before launch: "Assume it failed. What went wrong?" Teams that run pre-mortems identify 30% more potential issues (Klein, 2007).</div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ── SLIDE 15: INCUBATION SCIENCE ─────────────── -->
+  <section class="slide" id="slide-15" aria-label="Slide 15: Incubation Science">
+    <div class="slide-card">
+      <span class="slide-label">Cognitive Psychology · Research Evidence</span>
+      <h2 class="slide-title">The Science of Incubation: Why Sleeping On It Works</h2>
+      <p class="slide-body">The incubation effect — improved problem-solving after a deliberate break from active work — is one of the most robustly replicated findings in cognitive psychology.</p>
+      <div class="spectrum" role="region" aria-label="Research evidence on incubation">
+        <div class="spectrum-row">
+          <div class="spectrum-label"><span>Insight Problem Solving Improvement</span><span>+38%</span></div>
+          <div class="spectrum-bar-bg"><div class="spectrum-bar-fill" style="width:76%" role="presentation"></div></div>
+        </div>
+        <div class="spectrum-row">
+          <div class="spectrum-label"><span>Creative Output Quality After Break</span><span>+29%</span></div>
+          <div class="spectrum-bar-bg"><div class="spectrum-bar-fill" style="width:58%" role="presentation"></div></div>
+        </div>
+        <div class="spectrum-row">
+          <div class="spectrum-label"><span>Reduction in Fixation Errors</span><span>+51%</span></div>
+          <div class="spectrum-bar-bg"><div class="spectrum-bar-fill" style="width:100%" role="presentation"></div></div>
+        </div>
+      </div>
+      <p class="slide-body" style="margin-top:1rem;"><strong style="color:var(--cream)">Mechanism:</strong> During incubation, the brain's default mode network continues processing the problem unconsciously, spreading activation to distant semantic nodes — the neural basis of "aha!" moments.</p>
+    </div>
+  </section>
+
+  <!-- ── SLIDE 16: FLOW STATES ─────────────────────── -->
+  <section class="slide" id="slide-16" aria-label="Slide 16: Flow States">
+    <div class="slide-card">
+      <span class="slide-label">Positive Psychology · Peak Performance</span>
+      <h2 class="slide-title">Flow States: When Synthesis Becomes Effortless</h2>
+      <p class="slide-body">Mihaly Csikszentmihalyi's Flow state describes the optimal human experience — the phenomenological merger of spontaneous action and deliberate skill that produces peak performance.</p>
+      <div class="two-col">
+        <div class="col-card">
+          <h3 style="color:var(--gold)">Conditions for Flow</h3>
+          <p>Clear goals, immediate feedback, skill-challenge balance, reduced self-consciousness. Flow is not random — it is engineered through deliberate environmental design.</p>
+        </div>
+        <div class="col-card">
+          <h3 style="color:var(--teal)">Deliberation's Role</h3>
+          <p>Flow requires prior deliberate practice to build the skill base. You cannot spontaneously flow through a task you haven't deliberately mastered. Preparation enables effortless execution.</p>
+        </div>
+      </div>
+      <div class="quote-block" style="margin-top:1.2rem;">
+        "The best moments usually occur when a person's body or mind is stretched to its limits in a voluntary effort to accomplish something difficult and worthwhile."
+        <cite>— Mihaly Csikszentmihalyi, Flow (1990)</cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SLIDE 17: EVALUATION RUBRIC ──────────────── -->
+  <section class="slide" id="slide-17" aria-label="Slide 17: Interactive Evaluation Rubric">
+    <div class="slide-card" style="max-width:1060px; padding: clamp(1.5rem,3vw,3rem);">
+      <span class="slide-label">Interactive Tool · Decision Quality Assessment</span>
+      <h2 class="slide-title">The Evaluation Rubric</h2>
+      <p class="slide-body">Score your concept across six vectors before execution. 1 = high impulsive risk · 5 = rigorous deliberation.</p>
+      <div class="rubric-wrap">
+        <table aria-label="Deliberation evaluation rubric">
+          <thead>
+            <tr>
+              <th scope="col">Vector</th>
+              <th scope="col">Risk Indicator</th>
+              <th scope="col">Deliberate Threshold</th>
+              <th scope="col">Score (1–5)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Technical Feasibility</strong></td>
+              <td class="risk">Unproven assumptions, infinite resources implied</td>
+              <td class="safe">Architecturally sound within defined constraints</td>
+              <td><label class="visually-hidden" for="r1">Technical Feasibility Score</label><select id="r1" class="rubric-score"><option value="1">1 – Highly Unproven</option><option value="2">2 – Conceptual Only</option><option value="3" selected>3 – Plausible</option><option value="4">4 – Highly Feasible</option><option value="5">5 – Architecturally Sound</option></select></td>
+            </tr>
+            <tr>
+              <td><strong>Objective Alignment</strong></td>
+              <td class="risk">Chases tangent unrelated to core problem</td>
+              <td class="safe">Directly optimizes primary metric or objective</td>
+              <td><label class="visually-hidden" for="r2">Objective Alignment Score</label><select id="r2" class="rubric-score"><option value="1">1 – Misaligned Tangent</option><option value="2">2 – Weakly Correlated</option><option value="3" selected>3 – Partially Aligned</option><option value="4">4 – Strongly Aligned</option><option value="5">5 – Core Optimization</option></select></td>
+            </tr>
+            <tr>
+              <td><strong>Failure Mode Analysis</strong></td>
+              <td class="risk">Blind optimism, no contingency planning</td>
+              <td class="safe">Blast radius calculated, fallback mechanisms exist</td>
+              <td><label class="visually-hidden" for="r3">Failure Mode Score</label><select id="r3" class="rubric-score"><option value="1">1 – Blind Optimism</option><option value="2">2 – Minimal Check</option><option value="3" selected>3 – Basic Fallbacks</option><option value="4">4 – Dependencies Mapped</option><option value="5">5 – Full Risk Model</option></select></td>
+            </tr>
+            <tr>
+              <td><strong>Resource Efficiency</strong></td>
+              <td class="risk">High complexity, marginal gains</td>
+              <td class="safe">Optimal cost-benefit ratio, scalable architecture</td>
+              <td><label class="visually-hidden" for="r4">Resource Efficiency Score</label><select id="r4" class="rubric-score"><option value="1">1 – Highly Inefficient</option><option value="2">2 – High Cost, Low Yield</option><option value="3" selected>3 – Acceptable</option><option value="4">4 – Efficiently Scalable</option><option value="5">5 – Optimal ROI</option></select></td>
+            </tr>
+            <tr>
+              <td><strong>Stakeholder Impact</strong></td>
+              <td class="risk">Ignores downstream human consequences</td>
+              <td class="safe">Affected parties mapped and consulted</td>
+              <td><label class="visually-hidden" for="r5">Stakeholder Impact Score</label><select id="r5" class="rubric-score"><option value="1">1 – No Consideration</option><option value="2">2 – Partially Considered</option><option value="3" selected>3 – Acknowledged</option><option value="4">4 – Consulted</option><option value="5">5 – Co-Designed</option></select></td>
+            </tr>
+            <tr>
+              <td><strong>Reversibility</strong></td>
+              <td class="risk">Irreversible; one-way door decision</td>
+              <td class="safe">Reversible pilot or staged rollout planned</td>
+              <td><label class="visually-hidden" for="r6">Reversibility Score</label><select id="r6" class="rubric-score"><option value="1">1 – Irreversible</option><option value="2">2 – Costly Rollback</option><option value="3" selected>3 – Partial Rollback</option><option value="4">4 – Staged Rollout</option><option value="5">5 – Fully Reversible Pilot</option></select></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="eval-bar">
+        <button class="btn-calc" onclick="calculateDeliberation()" aria-label="Calculate total deliberation score">Calculate Score</button>
+        <div id="result-display" role="status" aria-live="polite">Awaiting calculation…</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SLIDE 18: APPLIED DOMAINS ─────────────────── -->
+  <section class="slide" id="slide-18" aria-label="Slide 18: Applied Domains">
+    <div class="slide-card">
+      <span class="slide-label">Applied Contexts · Cross-Domain Relevance</span>
+      <h2 class="slide-title">Where Cognitive Synthesis Applies</h2>
+      <p class="slide-body">The spontaneity–deliberation framework is domain-agnostic. Every field that involves consequential decision-making is a candidate for structured synthesis.</p>
+      <div class="bias-grid" role="list">
+        <div class="bias-chip" role="listitem"><h4>🖥 Software Engineering</h4><p>Agile sprints, code reviews, architecture decisions — all benefit from structured ideation protocols.</p></div>
+        <div class="bias-chip" role="listitem"><h4>🏥 Healthcare</h4><p>Clinical checklists (WHO Surgical Safety Checklist reduces errors by 36%) institutionalize deliberation at critical moments.</p></div>
+        <div class="bias-chip" role="listitem"><h4>📊 Finance & Investment</h4><p>Investment theses require both creative pattern recognition and rigorous stress-testing against historical scenarios.</p></div>
+        <div class="bias-chip" role="listitem"><h4>🎓 Education</h4><p>Metacognitive training — teaching students to deliberate on their own thinking — improves academic outcomes by 19%.</p></div>
+        <div class="bias-chip" role="listitem"><h4>🎨 Creative Industries</h4><p>Iterative review processes in design, film, and writing refine raw creative impulse into publishable craft.</p></div>
+        <div class="bias-chip" role="listitem"><h4>🏛 Public Policy</h4><p>Regulatory impact assessments and citizen deliberation panels formalize the synthesis process for governance.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SLIDE 19: OPTIMIZED WORKFLOW ─────────────── -->
+  <section class="slide" id="slide-19" aria-label="Slide 19: The Optimized Workflow">
+    <div class="slide-card">
+      <span class="slide-label">Synthesis Framework · Implementation Guide</span>
+      <h2 class="slide-title">The Optimized Workflow: From Spark to Execution</h2>
+      <p class="slide-body">A sequential model for high-performance creative execution, applicable to individuals and teams across all professional domains.</p>
+      <ol class="steps-list" role="list">
+        <li><p><strong>Unfettered Generation</strong> — Allow the impulse full expression. Document every raw idea without critical judgment. Quantity over quality at this stage.</p></li>
+        <li><p><strong>Cognitive Detachment</strong> — Step away from the concept for a defined incubation period (min. 24 hours for complex decisions). Reset emotional attachment.</p></li>
+        <li><p><strong>Bias Audit</strong> — Explicitly name which cognitive biases might be inflating your enthusiasm for this idea. Record and confront them honestly.</p></li>
+        <li><p><strong>Rubric Evaluation</strong> — Score the concept across the six deliberation vectors. Identify the lowest-scoring dimension as the primary liability.</p></li>
+        <li><p><strong>Stakeholder Stress-Test</strong> — Share the concept with a trusted critic. Seek disconfirmation, not validation.</p></li>
+        <li><p><strong>Refined Execution</strong> — Deploy the idea with the energy of the original spark, fortified by the durability of systematic review. Commit fully or pivot decisively.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ── SLIDE 20: CLOSING ──────────────────────────── -->
+  <section class="slide" id="slide-20" aria-label="Slide 20: Summary and Call to Action">
+    <div class="slide-card slide-hero" style="background:var(--navy2); border:1px solid rgba(201,168,76,0.2);">
+      <p class="eyebrow">Key Takeaway</p>
+      <h2 class="slide-title" style="text-align:center; font-size:clamp(1.8rem,4vw,3rem); margin-bottom:1.5rem;">
+        The Goal Is Not to <em>Slow Down</em> Thinking —<br />It Is to <em>Structure</em> It.
+      </h2>
+      <div class="two-col" style="margin-bottom:1.5rem;">
+        <div class="col-card positive"><h3>Remember</h3><p>Spontaneity provides the raw material. Deliberation is the refinery. Both are essential. Neither is sufficient alone.</p></div>
+        <div class="col-card neutral"><h3>Your Next Step</h3><p>Apply the 6-vector Evaluation Rubric to one real decision you're currently facing. Notice what changes when you make the implicit explicit.</p></div>
+      </div>
+      <div style="text-align:center; margin-top:1rem;">
+        <span class="tag">System 1</span>
+        <span class="tag amber">Synthesis</span>
+        <span class="tag">System 2</span>
+        <span class="tag amber">OODA Loop</span>
+        <span class="tag">Design Thinking</span>
+        <span class="tag amber">Flow State</span>
+        <span class="tag">Deliberation</span>
+      </div>
+      <p class="hero-byline" style="margin-top:2rem; text-align:center;">
+        <strong>Prof. Rahul M. Samant</strong> &nbsp;|&nbsp; HOD-IT, NBNSTIC
+      </p>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<!-- VISUALLY HIDDEN UTILITY CLASS -->
+<style>
+  .visually-hidden {
+    position: absolute;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0,0,0,0);
+    white-space: nowrap; border: 0;
+  }
+</style>
+
+<script>
+  /* ─── State ─── */
+  const TOTAL = 20;
+  let current = 1;
+
+  /* ─── Build dot nav ─── */
+  const dotNav = document.getElementById('dot-nav');
+  for (let i = 1; i <= TOTAL; i++) {
+    const li = document.createElement('li');
+    const btn = document.createElement('button');
+    btn.setAttribute('aria-label', `Go to slide ${i}`);
+    btn.dataset.slide = i;
+    if (i === 1) btn.classList.add('active');
+    btn.addEventListener('click', () => goTo(i));
+    li.appendChild(btn);
+    dotNav.appendChild(li);
+  }
+
+  /* ─── Navigation ─── */
+  function goTo(n) {
+    if (n < 1 || n > TOTAL) return;
+    const slides = document.querySelectorAll('.slide');
+    const dots   = document.querySelectorAll('#dot-nav button');
+
+    slides[current - 1].classList.remove('active');
+    slides[current - 1].classList.add('exit-up');
+
+    setTimeout(() => {
+      slides[current - 1].classList.remove('exit-up');
+    }, 500);
+
+    current = n;
+    slides[current - 1].classList.add('active');
+    slides[current - 1].querySelector('[class*="slide-card"], [class*="slide-hero"]').focus({preventScroll: true});
+
+    dots.forEach((d, i) => d.classList.toggle('active', i === current - 1));
+
+    const counter = document.getElementById('slide-counter');
+    counter.textContent = String(current).padStart(2,'0') + ' / ' + String(TOTAL).padStart(2,'0');
+
+    const prog = document.getElementById('progress-bar');
+    prog.style.width = ((current / TOTAL) * 100) + '%';
+    prog.setAttribute('aria-valuenow', current);
+
+    document.getElementById('btn-prev').disabled = current === 1;
+    document.getElementById('btn-next').disabled = current === TOTAL;
+  }
+
+  function changeSlide(dir) { goTo(current + dir); }
+
+  /* ─── Keyboard Navigation ─── */
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); changeSlide(1); }
+    if (e.key === 'ArrowUp'   || e.key === 'ArrowLeft')  { e.preventDefault(); changeSlide(-1); }
+    if (e.key === 'Home') { e.preventDefault(); goTo(1); }
+    if (e.key === 'End')  { e.preventDefault(); goTo(TOTAL); }
+  });
+
+  /* ─── Touch / Swipe ─── */
+  let touchStartY = 0;
+  document.addEventListener('touchstart', e => { touchStartY = e.touches[0].clientY; });
+  document.addEventListener('touchend', e => {
+    const diff = touchStartY - e.changedTouches[0].clientY;
+    if (Math.abs(diff) > 50) changeSlide(diff > 0 ? 1 : -1);
+  });
+
+  /* ─── Accessibility Controls ─── */
+  function setFont(size) {
+    document.body.classList.remove('font-lg', 'font-xl');
+    if (size === 'lg') document.body.classList.add('font-lg');
+    if (size === 'xl') document.body.classList.add('font-xl');
+  }
+
+  function toggleContrast() {
+    document.body.classList.toggle('hi-contrast');
+    const btn = document.getElementById('contrast-btn');
+    const on = document.body.classList.contains('hi-contrast');
+    btn.setAttribute('aria-pressed', on);
+    btn.textContent = on ? '⬤ High Contrast ON' : '⬤ Contrast';
+  }
+
+  /* ─── Rubric Calculator ─── */
+  function calculateDeliberation() {
+    const selects = document.querySelectorAll('.rubric-score');
+    let total = 0;
+    selects.forEach(s => total += parseInt(s.value));
+    const max = selects.length * 5;
+    const display = document.getElementById('result-display');
+    const pct = Math.round((total / max) * 100);
+
+    if (total <= Math.round(max * 0.4)) {
+      display.style.background = 'rgba(192,57,43,0.12)';
+      display.style.color = '#e74c3c';
+      display.style.border = '1px solid rgba(192,57,43,0.35)';
+      display.innerHTML = `⚠ Score: ${total}/${max} (${pct}%) — <strong>High Risk</strong>: Return to design phase.`;
+    } else if (total <= Math.round(max * 0.7)) {
+      display.style.background = 'rgba(243,156,18,0.12)';
+      display.style.color = '#f39c12';
+      display.style.border = '1px solid rgba(243,156,18,0.35)';
+      display.innerHTML = `⚡ Score: ${total}/${max} (${pct}%) — <strong>Moderate</strong>: Requires further structural review.`;
+    } else {
+      display.style.background = 'rgba(26,188,156,0.12)';
+      display.style.color = '#1abc9c';
+      display.style.border = '1px solid rgba(26,188,156,0.35)';
+      display.innerHTML = `✓ Score: ${total}/${max} (${pct}%) — <strong>Execution Ready</strong>: High deliberation achieved.`;
+    }
+  }
+
+  /* ─── Initial state ─── */
+  goTo(1);
+</script>
+</body>
+</html>
